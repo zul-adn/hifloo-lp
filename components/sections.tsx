@@ -43,13 +43,13 @@ export function Hero() {
         <Reveal className="min-w-0 flex-[1_1_440px]">
           <p className="mb-4 inline-flex rounded-full border border-[#F3D5CB] bg-white px-3 py-[5px] text-xs font-semibold text-accent-2 sm:mb-5 sm:px-3.5 sm:py-1.5 sm:text-[13px]">
             <span className="sm:hidden">Baru di Google Play</span>
-            <span className="hidden sm:inline">Aplikasi kasir Android · baru di Google Play</span>
+            <span className="hidden sm:inline">Kini tersedia di Google Play</span>
           </p>
           <h1 className="text-[34px] font-bold leading-[1.12] tracking-[-0.025em] sm:text-[56px] sm:leading-[1.08] sm:tracking-[-0.03em]">
-            Kasir, stok, dan karyawan dalam satu catatan.
+            Atur bisnismu, terintegrasi dalam satu platform.
           </h1>
           <p className="mt-4 max-w-[520px] text-base leading-relaxed text-ink-3 sm:mt-[22px] sm:text-[19px]">
-            Hifloo yang mencatat penjualan, mengurangi stok, dan merekap absensi. Anda tinggal baca hasilnya.
+            Penjualan, persediaan, karyawan, dan pesanan online terhubung otomatis. Anda tinggal baca hasilnya.
           </p>
 
           <div className="mt-[26px] flex flex-col gap-3 sm:mt-[34px] sm:flex-row sm:flex-wrap sm:items-center">

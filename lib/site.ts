@@ -13,7 +13,7 @@ export const SITE = {
   /** Aplikasi kasir hifloo POS di Google Play. */
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.hifloo.pos",
   address: "Kubu Raya, Kalimantan Barat, Indonesia",
-  tagline: "Kasir, stok, dan karyawan dalam satu catatan.",
+  tagline: "Atur bisnismu, terintegrasi dalam satu platform.",
   description:
     "Penjualan, persediaan, karyawan, dan pesanan online terhubung dalam satu platform. Gratis untuk satu outlet dan tetap beroperasi tanpa koneksi internet.",
 } as const;

@@ -62,7 +62,7 @@ export default function SiteFooter() {
       <div className="shell flex flex-wrap justify-between gap-10 pb-10 pt-14">
         <div className="max-w-[360px]">
           <Logo variant="onBrand" className="h-7 w-auto" />
-          <p className="mt-3.5 text-sm leading-relaxed">Kasir, stok, dan karyawan dalam satu catatan.</p>
+          <p className="mt-3.5 text-sm leading-relaxed">Atur bisnismu, terintegrasi dalam satu platform.</p>
           <PlayBadge small className="mt-5" />
         </div>
 
