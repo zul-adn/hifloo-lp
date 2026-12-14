@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 import { logoSvg, svgDataUri } from "@/lib/logo-paths";
 
-export const alt = "Hifloo — kasir, stok, dan karyawan dalam satu catatan";
+export const alt = "Hifloo — atur bisnismu, terintegrasi dalam satu platform";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
