@@ -3,14 +3,15 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { Smile } from "./logo";
+import { Logo, Smile } from "./logo";
 
 /**
  * Simulasi layar pelanggan Hifloo Mini Display (ESP32, 240×320 tegak).
  *
  * Posisi, ukuran huruf, dan warna disalin dari firmware hifloo-display
  * (src/ui.cpp, FW 1.5.x) supaya yang dilihat pengunjung sama dengan perangkat:
- * Inter, teks #080808 di putih, abu #6B6B6B, hijau #16A34A, gelap #0F172A.
+ * Inter, teks #080808 di putih, abu #6B6B6B, hijau #16A34A. Layar standby di sini
+ * sengaja hanya logo hifloo (permintaan 14 Des), beda dari firmware.
  * QR di sini hiasan (tidak bisa di-scan). Logo QRIS/GPN sengaja diganti teks.
  */
 
@@ -139,9 +140,8 @@ export default function MiniDisplay({ scale = 1.35 }: { scale?: number }) {
             )}
 
             {cur.id === "idle" && (
-              <div className="absolute inset-0 bg-[#0F172A] text-white">
-                <Line top={110} size={17} lh={20} weight={500}>Selamat datang di</Line>
-                <Line top={166} size={23} lh={28} weight={700}>Kedai Kopi Teras</Line>
+              <div className="absolute inset-0 flex items-center justify-center bg-white">
+                <Logo className="h-auto w-[176px]" title="" />
               </div>
             )}
 
