@@ -22,7 +22,7 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const TITLE = "Hifloo — Aplikasi Kasir, Stok & Absensi Karyawan untuk UMKM";
+const TITLE = "Hifloo — Atur Bisnismu, Terintegrasi dalam Satu Platform";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

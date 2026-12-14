@@ -36,10 +36,10 @@ export default function OpengraphImage() {
               maxWidth: 900,
             }}
           >
-            Kasir, stok, dan karyawan dalam satu catatan.
+            Atur bisnismu, terintegrasi dalam satu platform.
           </div>
           <div style={{ marginTop: 28, fontSize: 30, color: "#FFE3DA", maxWidth: 820 }}>
-            Sistem kasir untuk usaha yang sudah capek rekap manual.
+            Penjualan, persediaan, karyawan, dan pesanan online dalam satu sistem.
           </div>
         </div>
 

@@ -15,5 +15,5 @@ export const SITE = {
   address: "Kubu Raya, Kalimantan Barat, Indonesia",
   tagline: "Kasir, stok, dan karyawan dalam satu catatan.",
   description:
-    "Hifloo yang mencatat penjualan, mengurangi stok, dan merekap absensi karyawan. Kasir tetap jalan walau internet mati. Gratis untuk satu outlet.",
+    "Penjualan, persediaan, karyawan, dan pesanan online terhubung dalam satu platform. Gratis untuk satu outlet dan tetap beroperasi tanpa koneksi internet.",
 } as const;
