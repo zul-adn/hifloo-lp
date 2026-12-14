@@ -6,6 +6,7 @@ import { SITE } from "@/lib/site";
 import AppShowcase from "./app-showcase";
 import DaftarButton from "./daftar-button";
 import FeaturesBento from "./features-bento";
+import IlustrasiKasir from "./ilustrasi-kasir";
 import { Logo } from "./logo";
 import MiniDisplay from "./mini-display";
 import PlayBadge, { PlaySoon } from "./play-badge";
@@ -191,7 +192,7 @@ export function Apps() {
 export function MiniDisplaySection() {
   return (
     <section id="mini-display" className="border-b border-line bg-white">
-      <div className="shell flex flex-wrap items-center gap-10 pb-[52px] pt-12 sm:gap-16 sm:py-[104px]">
+      <div className="shell flex flex-wrap items-center gap-10 pb-10 pt-12 sm:gap-16 sm:pb-16 sm:pt-[104px]">
         <Reveal className="min-w-0 flex-[1_1_440px]">
           <Eyebrow>Hifloo Mini Display</Eyebrow>
           <h2 className="text-[26px] font-bold leading-[1.2] tracking-[-0.02em] sm:text-[44px] sm:leading-[1.1] sm:tracking-[-0.03em]">
@@ -230,6 +231,16 @@ export function MiniDisplaySection() {
           <div className="hidden sm:block">
             <MiniDisplay scale={1.35} />
           </div>
+        </Reveal>
+      </div>
+      <div className="shell pb-[52px] sm:pb-[104px]">
+        <Reveal>
+          <figure>
+            <IlustrasiKasir className="overflow-hidden rounded-[20px] border border-line sm:rounded-3xl" />
+            <figcaption className="mt-3 text-center text-[13px] text-ink-3">
+              Mini Display menghadap pembeli, tablet kasir tetap di tangan kasir.
+            </figcaption>
+          </figure>
         </Reveal>
       </div>
     </section>
