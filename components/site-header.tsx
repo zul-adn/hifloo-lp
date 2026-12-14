@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { SITE } from "@/lib/site";
 import DaftarButton from "./daftar-button";
+import { Logo } from "./logo";
 
 const LINKS = [
-  { href: "#masalah", label: "Masalah" },
   { href: "#fitur", label: "Fitur" },
+  { href: "#aplikasi", label: "Aplikasi" },
+  { href: "#mini-display", label: "Mini Display" },
   { href: "#harga", label: "Harga" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -43,9 +45,8 @@ export default function SiteHeader() {
       }`}
     >
       <div className="shell flex h-16 items-center justify-between gap-6">
-        <a href="#atas" className="font-wordmark text-2xl leading-none text-ink">
-          hifloo
-          <span className="sr-only"> — beranda</span>
+        <a href="#atas" aria-label="hifloo — beranda" className="flex">
+          <Logo className="h-7 w-auto" title="" />
         </a>
 
         <nav aria-label="Navigasi utama" className="hidden items-center gap-8 md:flex">
@@ -66,7 +67,7 @@ export default function SiteHeader() {
           </a>
           <DaftarButton
             source="header"
-            className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-ink-2"
+            className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-2"
           >
             Mulai gratis
           </DaftarButton>
@@ -107,7 +108,7 @@ export default function SiteHeader() {
             <DaftarButton
               source="mobile-menu"
               onClick={() => setMenuOpen(false)}
-              className="my-4 w-full rounded-lg bg-ink py-3 text-sm font-medium text-paper"
+              className="my-4 w-full rounded-xl bg-accent py-3 text-sm font-semibold text-white"
             >
               Mulai gratis
             </DaftarButton>

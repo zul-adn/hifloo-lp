@@ -1,8 +1,11 @@
 import { ImageResponse } from "next/og";
 
+import { smileSvg, svgDataUri } from "@/lib/logo-paths";
+
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
+/** Tanda senyum hifloo di atas merah — sama dengan ikon aplikasi kasir. */
 export default function Icon() {
   return new ImageResponse(
     (
@@ -13,15 +16,12 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0670C4",
-          color: "#FFFFFF",
-          fontSize: 22,
-          fontWeight: 700,
-          fontFamily: "sans-serif",
+          background: "#D13B22",
           borderRadius: 7,
         }}
       >
-        h
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={svgDataUri(smileSvg())} width={22} height={22} alt="" />
       </div>
     ),
     size,

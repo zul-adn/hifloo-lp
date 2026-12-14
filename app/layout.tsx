@@ -1,22 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playwrite_DE_SAS } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import Script from "next/script";
 
 import { FAQ } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
+// Huruf utama situs, sama dengan aplikasi kasir dan dashboard Hifloo.
+const poppins = Poppins({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-poppins",
 });
 
-// Hanya dipakai untuk wordmark "hifloo" di header dan footer.
-const wordmark = Playwrite_DE_SAS({
-  weight: "400",
+// Hanya untuk simulasi layar Hifloo Mini Display (firmware memakai Inter).
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
-  variable: "--font-wordmark",
+  variable: "--font-inter",
 });
 
 const TITLE = "Hifloo — Aplikasi Kasir, Stok & Absensi Karyawan untuk UMKM";
@@ -99,7 +102,7 @@ const STRUCTURED_DATA = {
         areaServed: "ID",
         availableLanguage: "Indonesian",
       },
-      sameAs: [SITE.instagram],
+      sameAs: [SITE.instagram, SITE.playStoreUrl],
     },
     {
       "@type": "WebSite",
@@ -128,6 +131,7 @@ const STRUCTURED_DATA = {
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "Point of Sale",
       operatingSystem: "Android, Web",
+      downloadUrl: SITE.playStoreUrl,
       inLanguage: "id-ID",
       url: SITE.url,
       publisher: { "@id": `${SITE.url}/#organization` },
@@ -168,12 +172,12 @@ const STRUCTURED_DATA = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${inter.variable} ${wordmark.variable}`}>
+    <html lang="id" className={`${poppins.variable} ${inter.variable}`}>
       <head>
         {/* Tanpa JavaScript, IntersectionObserver tidak pernah berjalan.
             Pastikan seluruh isi halaman tetap terlihat. */}
         <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.reveal{opacity:1!important;transform:none!important}.anim{animation:none!important}`}</style>
         </noscript>
         <script
           type="application/ld+json"

@@ -5,22 +5,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Netral hangat — semua pasangan di bawah lolos WCAG AA.
-        ink: "#0C1116", // judul
-        "ink-2": "#3F4A56", // teks isi        (9.0:1 di atas putih)
-        "ink-3": "#636D79", // teks redup      (5.3:1 di atas putih)
-        line: "#E6E8EB", // garis rambut
+        // Netral hangat keluarga Hifood — semua pasangan di bawah lolos WCAG AA.
+        ink: "#1A1714", // judul
+        "ink-2": "#3F3A35", // teks isi        (11:1 di atas putih)
+        "ink-3": "#625B54", // teks redup      (6.4:1 di atas putih)
+        line: "#E8E4DF", // garis rambut
         paper: "#FFFFFF",
-        "paper-2": "#F7F8F9", // pita selang-seling
-        // Biru merek. `accent` yang dipakai untuk teks & tombol karena
-        // #0984e3 tidak cukup kontras untuk teks putih di atasnya (3.9:1).
-        accent: "#0670C4", // 5.1:1 dengan teks putih
-        "accent-2": "#0984E3", // tint merek, hanya untuk hiasan
-        "accent-soft": "#EFF6FD",
+        "paper-2": "#F5F3F0", // pita selang-seling
+        "paper-warm": "#FFF6F2", // latar hero
+        // Merah merek Hifloo (sama dengan aplikasi kasir). Teks putih di atasnya 4.6:1.
+        accent: "#D13B22",
+        "accent-2": "#B8321C", // hover tombol & tautan kecil (6:1 di atas putih)
+        "accent-soft": "#FFF1EC",
+        sun: "#FFC53D", // kuning "hi" di logo — hanya di atas latar gelap/merah
+        success: "#15803D",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        wordmark: ["var(--font-wordmark)", "cursive"],
+        sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        // Huruf layar Hifloo Mini Display (firmware memakai Inter).
+        display: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       fontSize: {
         display: ["clamp(2.25rem, 1.4rem + 3.6vw, 4rem)", { lineHeight: "1.06", letterSpacing: "-0.03em" }],

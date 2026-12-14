@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { Logo } from "./logo";
 
 export type LegalSection = {
   id: string;
@@ -21,9 +22,8 @@ export default function LegalShell({ title, summary, lastUpdated, sections }: Pr
     <div className="min-h-screen bg-paper">
       <nav className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-5 sm:px-8">
-          <Link href="/" className="font-wordmark text-2xl leading-none text-ink">
-            hifloo
-            <span className="sr-only"> — beranda</span>
+          <Link href="/" aria-label="hifloo — beranda" className="flex">
+            <Logo className="h-7 w-auto" title="" />
           </Link>
           <Link
             href="/"

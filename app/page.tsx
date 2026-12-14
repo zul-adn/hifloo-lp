@@ -3,14 +3,15 @@ import SignupDeeplink from "@/components/signup-deeplink";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import {
+  Apps,
   Audiences,
   Faq,
   Features,
   FinalCta,
   Hero,
   Highlights,
+  MiniDisplaySection,
   Pricing,
-  Problems,
   Steps,
 } from "@/components/sections";
 
@@ -20,8 +21,9 @@ export default function HomePage() {
       <SiteHeader />
       <main id="konten">
         <Hero />
-        <Problems />
         <Features />
+        <Apps />
+        <MiniDisplaySection />
         <Highlights />
         <Audiences />
         <Steps />

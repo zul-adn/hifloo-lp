@@ -3,101 +3,88 @@
  * menyentuh markup. Nama ikon merujuk ke lucide-react, dipetakan di komponen.
  */
 
-export const PROBLEMS = [
+/**
+ * Kartu bagian Fitur (grid bento, tanpa ikon). Tiap `id` punya gambar mini
+ * sendiri di components/features-bento.tsx — menambah kartu berarti menambah
+ * gambarnya juga.
+ */
+export const FEATURES = [
   {
-    title: "Stok di catatan dan stok di rak tidak sama",
-    answer:
-      "Setiap kali ada penjualan, stoknya berkurang sendiri. Anda dikabari saat barang mulai menipis, bukan setelah pelanggan telanjur kecewa.",
+    id: "offline",
+    eyebrow: "Mode offline",
+    title: "Internet mati, kasir jalan terus.",
+    description:
+      "Transaksi tersimpan di perangkat, lalu terkirim sendiri begitu koneksi kembali. Tidak ada yang dobel.",
   },
   {
-    title: "Rekap baru selesai jam sebelas malam",
-    answer:
-      "Begitu toko tutup, laporan penjualan, laba, dan stok sudah jadi. Tinggal diunduh ke Excel atau PDF.",
+    id: "menu-online",
+    title: "Menu online & pesan dari meja",
+    description: "Pelanggan scan QR di meja, pilih menu, bayar QRIS dari HP-nya.",
+  },
+  { id: "stok", title: "Stok bergerak sendiri", description: "Es Kopi Susu terjual, stok langsung berkurang." },
+  { id: "laporan", title: "Laporan siap kapan saja", description: "Per produk, kategori, diskon. Excel & PDF." },
+  { id: "whatsapp", title: "Kabar lewat WhatsApp", description: "Dari nomor WA toko Anda." },
+  { id: "stempel", title: "Kartu stempel digital", description: "4 lagi, kopi gratis." },
+  {
+    id: "ojol",
+    title: "Harga khusus GoFood dan kawan-kawan",
+    description: "Satu produk, harga per saluran. Laporannya tetap terpisah.",
+  },
+  { id: "dapur", title: "Dapur ikut bergerak", description: "Tercetak di printer dapur & bar." },
+  { id: "qris", title: "Terima QRIS, cairkan ke rekening", description: "Saldo usaha" },
+  { id: "absensi", title: "Absen & gaji menyatu", description: "Lembur 1 j 30 m masuk ke slip gaji." },
+  { id: "cabang", title: "Banyak cabang, satu dashboard", description: "" },
+  { id: "audit", title: "Rapi saat diperiksa", description: "" },
+] as const;
+
+/** Screenshot aplikasi kasir dari aset Google Play (data contoh "Kedai Kopi Teras"). */
+export const APP_SCREENS = {
+  phone: [
+    { src: "/images/app/kasir-ponsel-01.jpg", title: "Jualan", text: "Pilih produk, cek keranjang, satu tangan." },
+    { src: "/images/app/kasir-ponsel-02.jpg", title: "Bayar", text: "Tunai, QRIS, atau metode bayar Anda sendiri." },
+    { src: "/images/app/kasir-ponsel-03.jpg", title: "Pesanan online", text: "Pesanan Web Menu masuk langsung ke kasir." },
+    { src: "/images/app/kasir-ponsel-04.jpg", title: "Struk", text: "Cetak ke printer Bluetooth atau kirim lewat WA." },
+  ],
+  tablet: [
+    { src: "/images/app/kasir-tablet-01.jpg", title: "Kasir", text: "Produk dan keranjang dalam satu layar lebar." },
+    { src: "/images/app/kasir-tablet-02.jpg", title: "Pembayaran", text: "Rincian tagihan dan pilihan bayar berdampingan." },
+    { src: "/images/app/kasir-tablet-03.jpg", title: "Pesanan web", text: "Terima, siapkan, dan selesaikan pesanan online." },
+    { src: "/images/app/kasir-tablet-04.jpg", title: "Struk", text: "Pratinjau struk sebelum dicetak." },
+  ],
+} as const;
+
+/** Aplikasi keluarga Hifloo yang belum terbit di Google Play. */
+export const FAMILY_APPS = [
+  {
+    name: "Hifood",
+    who: "Untuk pembeli",
+    icon: "/images/hifood/ikon-hifood.png",
+    text: "Cari kedai di dekatmu, pesan dari HP, ambil tanpa antre. Stempel dari semua toko terkumpul di satu kartu.",
+    note: "Mulai di Pontianak",
+    shots: ["/images/hifood/hifood-01.jpg", "/images/hifood/hifood-02.jpg", "/images/hifood/hifood-03.jpg", "/images/hifood/hifood-04.jpg"],
   },
   {
-    title: "Absensi masih ditulis di buku",
-    answer:
-      "Karyawan absen dari HP masing-masing, lokasinya ikut terekam. Lembur dan keterlambatan langsung terhitung sampai ke gaji.",
-  },
-  {
-    title: "Tiap cabang punya versi datanya sendiri",
-    answer:
-      "Semua outlet masuk ke satu layar. Kiriman barang antar cabang tercatat, jadi tidak perlu telepon-teleponan untuk mencocokkan.",
+    name: "Hifood Mitra",
+    who: "Untuk penjual tanpa kasir Hifloo",
+    icon: "/images/hifood/ikon-mitra.png",
+    text: "Daftar dengan WhatsApp, atur menu, dan terima pesanan Hifood dari HP. Kasir bisa diaktifkan kapan saja.",
+    note: "Gratis daftar",
+    shots: ["/images/hifood/mitra-01.jpg", "/images/hifood/mitra-02.jpg", "/images/hifood/mitra-03.jpg", "/images/hifood/mitra-04.jpg"],
   },
 ] as const;
 
-export const FEATURES = [
+export const MINI_DISPLAY_POINTS = [
   {
-    icon: "Zap",
-    title: "Kasir cepat, tetap jalan tanpa internet",
-    description:
-      "Satu transaksi selesai dalam hitungan detik. Kalau koneksi putus, kasir tetap bisa melayani dan datanya tersimpan di perangkat.",
+    title: "Daftar pesanan langsung tampil",
+    description: "Setiap item yang ditambah kasir muncul di layar, lengkap dengan total.",
   },
   {
-    icon: "Package",
-    title: "Stok bergerak sendiri",
-    description:
-      "Penjualan, pembelian, dan retur langsung mengubah angka stok. Mau stok opname pun tidak perlu tutup toko.",
+    title: "QRIS besar, tidak perlu putar HP",
+    description: "Pelanggan scan dari layar, hitung mundur berubah merah saat hampir habis.",
   },
   {
-    icon: "BarChart3",
-    title: "Laporan siap kapan saja",
-    description:
-      "Penjualan per produk dan kategori, diskon yang terpakai, laba rugi, sampai rekap karyawan. Bisa dibuka dari HP, bisa diunduh ke Excel atau PDF.",
-  },
-  {
-    icon: "QrCode",
-    title: "Menu online dan pesan dari meja",
-    description:
-      "Setiap toko dapat halaman menu sendiri. Pelanggan pesan untuk diambil, atau scan QR di meja lalu bayar QRIS langsung dari HP-nya.",
-  },
-  {
-    icon: "ChefHat",
-    title: "Dapur ikut bergerak",
-    description:
-      "Pesanan tercetak di printer kasir, dapur, atau bar masing-masing, lengkap dengan nomor antrian. Bahan baku berkurang mengikuti resep.",
-  },
-  {
-    icon: "MessageCircle",
-    title: "Struk dan kabar pesanan lewat WhatsApp",
-    description:
-      "Tautkan nomor WhatsApp toko, lalu struk dan kabar pesanan terkirim ke pelanggan dari nomor itu. Isi pesannya bisa diatur per outlet.",
-  },
-  {
-    icon: "Stamp",
-    title: "Kartu stempel digital",
-    description:
-      "Pelanggan kumpulkan stempel setiap belanja, lalu tukar dengan hadiah. Tidak perlu kartu kertas yang gampang hilang.",
-  },
-  {
-    icon: "Bike",
-    title: "Harga khusus GoFood dan kawan-kawan",
-    description:
-      "Atur harga per produk untuk tiap aplikasi pesan antar, dan tambahkan metode bayar sendiri seperti EDC bank. Laporannya tetap terpisah per saluran.",
-  },
-  {
-    icon: "Wallet",
-    title: "Terima QRIS, cairkan ke rekening",
-    description:
-      "Pembayaran online masuk ke saldo usaha Anda. Rincian biayanya terlihat jelas, dan saldo bisa dicairkan ke rekening kapan saja.",
-  },
-  {
-    icon: "Users",
-    title: "Absensi dan payroll menyatu",
-    description:
-      "Jam masuk, lembur, dan keterlambatan langsung dipakai menghitung gaji. Tidak ada yang perlu disalin ulang.",
-  },
-  {
-    icon: "Building2",
-    title: "Banyak cabang, satu dashboard",
-    description:
-      "Bandingkan penjualan antar outlet, pindahkan stok, dan lihat laporan gabungan dari satu layar.",
-  },
-  {
-    icon: "FileText",
-    title: "Rapi saat diperiksa",
-    description:
-      "Setiap transaksi ada jejaknya: siapa, kapan, dan apa yang diubah. Enak dipakai saat tutup buku atau urusan pajak.",
+    title: "Terima kasih dan stempel",
+    description: "Setelah bayar, tunai atau QRIS, layar menampilkan QR kartu stempel.",
   },
 ] as const;
 
@@ -330,11 +317,15 @@ export const FAQ = [
   },
   {
     q: "Perangkat apa saja yang didukung?",
-    a: "Dashboard-nya jalan di browser apa saja, entah dari komputer, tablet, atau HP. Aplikasi kasirnya ada untuk HP dan tablet Android. Versi iPhone masih kami kerjakan.",
+    a: "Dashboard-nya jalan di browser apa saja, entah dari komputer, tablet, atau HP. Aplikasi kasirnya ada untuk HP dan tablet Android, unduh gratis di Google Play. Versi iPhone masih kami kerjakan.",
   },
   {
     q: "Bagaimana pelanggan bisa pesan dan bayar online?",
     a: "Setiap toko dapat halaman menu sendiri yang bisa dibuka dari HP tanpa pasang aplikasi. Pelanggan memilih menu, lalu membayar dengan QRIS dari HP-nya. Pesanan langsung masuk ke kasir. Uangnya tercatat di saldo usaha Anda dan bisa dicairkan ke rekening, dengan rincian biaya yang terlihat jelas.",
+  },
+  {
+    q: "Apa itu Hifood dan Hifood Mitra?",
+    a: "Hifood adalah aplikasi untuk pembeli: cari kedai terdekat, pesan dari HP, lalu ambil tanpa antre. Hifood Mitra untuk penjual yang belum memakai kasir Hifloo: daftar dengan WhatsApp, atur menu, dan terima pesanan dari HP. Keduanya segera hadir di Google Play.",
   },
   {
     q: "Bagaimana data saya disimpan?",

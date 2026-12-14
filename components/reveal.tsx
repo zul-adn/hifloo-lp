@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type ElementType, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from "react";
 
-type Props = {
+type Props = Omit<HTMLAttributes<HTMLElement>, "className" | "children"> & {
   children: ReactNode;
   /** Jeda sebelum animasi mulai, dalam milidetik. Untuk efek berurutan. */
   delay?: number;
@@ -17,7 +17,7 @@ type Props = {
  * jadi crawler dan pembaca layar tetap mendapat seluruh teks. Kalau JavaScript
  * mati, <noscript> di layout yang memaksa semuanya terlihat.
  */
-export default function Reveal({ children, delay = 0, className = "", as: Tag = "div" }: Props) {
+export default function Reveal({ children, delay = 0, className = "", as: Tag = "div", style, ...rest }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -46,8 +46,9 @@ export default function Reveal({ children, delay = 0, className = "", as: Tag = 
   return (
     <Tag
       ref={ref}
+      {...rest}
       className={`reveal ${className}`}
-      style={delay ? ({ "--reveal-delay": `${delay}ms` } as React.CSSProperties) : undefined}
+      style={delay ? ({ ...style, "--reveal-delay": `${delay}ms` } as CSSProperties) : style}
     >
       {children}
     </Tag>

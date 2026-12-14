@@ -167,7 +167,7 @@ export default function DaftarDialog() {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="w-full rounded-lg bg-accent py-3 text-sm font-semibold text-paper transition-colors hover:bg-[#055a9f] disabled:opacity-60"
+              className="w-full rounded-lg bg-accent py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent-2 disabled:opacity-60"
             >
               {status === "submitting" ? "Mengirim…" : "Buat akun"}
             </button>

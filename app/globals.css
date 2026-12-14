@@ -65,6 +65,107 @@
   .rule {
     @apply h-px w-full bg-line;
   }
+
+  /* Kartu yang terangkat saat disorot. Memakai `translate`, bukan `transform`,
+     supaya tidak bertabrakan dengan transform milik .reveal. */
+  .lift {
+    transition:
+      translate 0.35s theme("transitionTimingFunction.out"),
+      box-shadow 0.35s theme("transitionTimingFunction.out");
+  }
+
+  .lift:hover {
+    translate: 0 -6px;
+    box-shadow: 0 24px 48px -24px rgba(90, 30, 10, 0.35);
+  }
+
+  /* Gerak kecil di dalam kartu. Diam dulu, baru jalan setelah induk .reveal
+     masuk viewport — jadi grafiknya "tumbuh" saat terlihat, bukan saat dimuat. */
+  .anim {
+    animation-fill-mode: both;
+    animation-play-state: paused;
+    animation-delay: var(--anim-delay, 0ms);
+  }
+
+  .reveal[data-shown="true"] .anim,
+  .anim-now {
+    animation-play-state: running;
+  }
+
+  .anim-bar {
+    transform-origin: bottom;
+    animation-name: grow-y;
+    animation-duration: 1s;
+    animation-timing-function: theme("transitionTimingFunction.out");
+  }
+
+  .anim-grow-x {
+    transform-origin: left;
+    animation-name: grow-x;
+    animation-duration: 1.2s;
+    animation-timing-function: theme("transitionTimingFunction.out");
+  }
+
+  .anim-pop {
+    animation-name: pop;
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .anim-slide {
+    animation-name: slide-in;
+    animation-duration: 0.7s;
+    animation-timing-function: theme("transitionTimingFunction.out");
+  }
+
+  .anim-pulse {
+    animation: pulse-soft 1.6s ease-in-out infinite;
+  }
+
+  .anim-float {
+    animation: float 5s ease-in-out infinite;
+  }
+
+  /* Kilau berjalan di teks kuning (QRIS). */
+  .anim-shine {
+    background: linear-gradient(100deg, #ffc53d 40%, #fff3cf 50%, #ffc53d 60%) 0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 3s linear infinite;
+  }
+}
+
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+}
+
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+}
+
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-24px); }
+}
+
+@keyframes pulse-soft {
+  50% { opacity: 0.45; }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shine {
+  to { background-position: -250% 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
 }
 
 @layer utilities {

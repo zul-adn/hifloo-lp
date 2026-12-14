@@ -4,11 +4,14 @@ export const SITE = {
   appUrl: "https://app.hifloo.com",
   /** Situs panduan pemakaian (repo hifloo-documentation, Cloudflare Pages). */
   docsUrl: "https://docs.hifloo.com",
-  email: "zull@floonic.com",
-  phone: "+62 857 0547 7252",
-  phoneE164: "+6285705477252",
-  whatsapp: "https://wa.me/6285705477252",
-  instagram: "https://www.instagram.com/hifloo_id",
+  email: "privet@hifloo.com",
+  phone: "0856-5672-0666",
+  phoneE164: "+6285656720666",
+  whatsapp: "https://wa.me/6285656720666",
+  instagram: "https://www.instagram.com/hifloo.id",
+  instagramHandle: "@hifloo.id",
+  /** Aplikasi kasir hifloo POS di Google Play. */
+  playStoreUrl: "https://play.google.com/store/apps/details?id=com.hifloo.pos",
   address: "Kubu Raya, Kalimantan Barat, Indonesia",
   tagline: "Kasir, stok, dan karyawan dalam satu catatan.",
   description:

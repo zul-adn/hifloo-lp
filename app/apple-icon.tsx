@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 
+import { smileSvg, svgDataUri } from "@/lib/logo-paths";
+
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
@@ -13,14 +15,11 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0670C4",
-          color: "#FFFFFF",
-          fontSize: 116,
-          fontWeight: 700,
-          fontFamily: "sans-serif",
+          background: "#D13B22",
         }}
       >
-        h
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={svgDataUri(smileSvg())} width={112} height={112} alt="" />
       </div>
     ),
     size,
