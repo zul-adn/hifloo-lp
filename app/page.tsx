@@ -4,15 +4,12 @@ import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import {
   Apps,
-  Audiences,
   Faq,
   Features,
   FinalCta,
   Hero,
-  Highlights,
   MiniDisplaySection,
   Pricing,
-  Steps,
 } from "@/components/sections";
 
 export default function HomePage() {
@@ -24,9 +21,6 @@ export default function HomePage() {
         <Features />
         <Apps />
         <MiniDisplaySection />
-        <Highlights />
-        <Audiences />
-        <Steps />
         <Pricing />
         <Faq />
         <FinalCta />

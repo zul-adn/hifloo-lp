@@ -1,4 +1,3 @@
-import { MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { SITE } from "@/lib/site";
@@ -51,55 +50,45 @@ const CONTACTS: { href: string; label: string; aria: string; icon: ReactNode; ex
   { href: `mailto:${SITE.email}`, label: SITE.email, aria: `Email ${SITE.email}`, icon: <MailIcon />, external: false },
 ];
 
-const COLUMNS = [
-  {
-    title: "Produk",
-    links: [
-      { label: "Fitur", href: "#fitur" },
-      { label: "Aplikasi", href: "#aplikasi" },
-      { label: "Mini Display", href: "#mini-display" },
-      { label: "Harga", href: "#harga" },
-      { label: "FAQ", href: "#faq" },
-      { label: "Masuk ke akun", href: SITE.appUrl },
-    ],
-  },
-  {
-    title: "Kemampuan",
-    links: [
-      { label: "Kasir offline", href: "#offline" },
-      { label: "Absensi karyawan", href: "#absensi" },
-      { label: "Multi cabang", href: "#cabang" },
-      { label: "Panduan absensi", href: `${SITE.docsUrl}/panduan/absensi` },
-    ],
-  },
-  {
-    title: "Ketentuan",
-    links: [
-      { label: "Kebijakan Privasi", href: "/privacy" },
-      { label: "Syarat & Ketentuan", href: "/syarat" },
-    ],
-  },
-];
-
 const APPS = [
   { name: "hifloo POS", soon: false },
   { name: "Hifood", soon: true },
   { name: "Hifood Mitra", soon: true },
 ];
 
-const HEADING = "text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-[#A39A92]";
-
 export default function SiteFooter() {
   return (
     <footer className="bg-ink text-[#CFC8C0]">
-      <div className="shell py-16 sm:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
-          <div className="max-w-sm">
-            <Logo variant="onBrand" className="h-7 w-auto" />
-            <p className="mt-4 leading-relaxed">Sistem kasir, stok, dan karyawan untuk usaha kecil dan menengah di Indonesia.</p>
+      <div className="shell flex flex-wrap justify-between gap-10 pb-10 pt-14">
+        <div className="max-w-[360px]">
+          <Logo variant="onBrand" className="h-7 w-auto" />
+          <p className="mt-3.5 text-sm leading-relaxed">Kasir, stok, dan karyawan dalam satu catatan.</p>
+          <PlayBadge small className="mt-5" />
+        </div>
 
-            <h2 className={`mt-8 ${HEADING}`}>Hubungi kami</h2>
-            <ul className="mt-4 flex flex-col items-start gap-2.5">
+        <div className="flex flex-wrap gap-14 text-sm leading-loose">
+          <nav aria-label="Produk">
+            <b className="font-semibold text-white">Produk</b>
+            <ul>
+              <li><a href="#fitur" className="hover:text-white">Fitur</a></li>
+              <li><a href="#harga" className="hover:text-white">Harga</a></li>
+              <li><a href={SITE.docsUrl} className="hover:text-white">Panduan</a></li>
+            </ul>
+          </nav>
+          <div>
+            <b className="font-semibold text-white">Aplikasi</b>
+            <ul>
+              {APPS.map((app) => (
+                <li key={app.name}>
+                  {app.name}
+                  {app.soon && <span className="text-[11px] text-[#F5D9AE]"> · segera</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <b className="font-semibold text-white">Hubungi kami</b>
+            <ul className="mt-2.5 flex flex-col items-start gap-2.5 leading-tight">
               {CONTACTS.map((c) => (
                 <li key={c.href}>
                   <a
@@ -114,49 +103,12 @@ export default function SiteFooter() {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 flex items-center gap-2.5 text-sm">
-              <MapPin className="h-4 w-4 shrink-0 text-[#A39A92]" aria-hidden="true" />
-              {SITE.address}
-            </p>
-          </div>
-
-          {COLUMNS.map((column) => (
-            <nav key={column.title} aria-label={column.title}>
-              <h2 className={HEADING}>{column.title}</h2>
-              <ul className="mt-5 space-y-3">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <a href={link.href} className="text-sm transition-colors hover:text-white">
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-
-          <div>
-            <h2 className={HEADING}>Aplikasi</h2>
-            <ul className="mt-5 space-y-3 text-sm">
-              {APPS.map((app) => (
-                <li key={app.name}>
-                  {app.name}
-                  {app.soon && <span className="ml-1.5 text-[11px] text-[#F5D9AE]">· segera</span>}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-5">
-              <PlayBadge className="h-[52px] w-auto" />
-            </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-[#3A342F] pt-6 text-sm text-[#A39A92] sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; {new Date().getFullYear()} {SITE.name} · Dibuat di Kubu Raya, Kalimantan Barat.
-          </p>
-          <p className="text-xs">Google Play dan logo Google Play adalah merek dagang Google LLC.</p>
-        </div>
+        <p className="basis-full border-t border-[#3A342F] pt-6 text-xs text-[#A39A92]">
+          Google Play dan logo Google Play adalah merek dagang Google LLC.
+        </p>
       </div>
     </footer>
   );

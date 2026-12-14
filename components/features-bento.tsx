@@ -46,7 +46,7 @@ function Title({ id, className = "text-lg" }: { id: Id; className?: string }) {
 export default function FeaturesBento() {
   const f = byId;
   return (
-    <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+    <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-[52px] lg:grid-cols-4">
       {/* Offline — kotak besar gelap */}
       <Tile
         id="offline"

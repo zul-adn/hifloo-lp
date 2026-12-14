@@ -31,7 +31,7 @@ const config: Config = {
       },
       maxWidth: {
         prose: "34rem",
-        shell: "72rem",
+        shell: "79rem",
       },
       transitionTimingFunction: {
         out: "cubic-bezier(0.22, 1, 0.36, 1)",

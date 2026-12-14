@@ -88,251 +88,118 @@ export const MINI_DISPLAY_POINTS = [
   },
 ] as const;
 
-export const HIGHLIGHTS = [
-  {
-    id: "offline",
-    label: "Mode offline",
-    title: "Internet mati, kasir jalan terus",
-    paragraph:
-      "Saat koneksi hilang, transaksi tetap tercatat di perangkat. Begitu internet datang lagi, semuanya terkirim ke server dengan sendirinya.",
-    points: [
-      {
-        title: "Antrean tidak berhenti",
-        description:
-          "Kasir tetap bisa memindai barang, memberi diskon, dan mencetak struk.",
-      },
-      {
-        title: "Sinkron otomatis",
-        description:
-          "Transaksi yang sempat tertahan dikirim berurutan begitu koneksi pulih.",
-      },
-      {
-        title: "Tidak ada yang tertimpa",
-        description:
-          "Setiap transaksi punya penanda sendiri, jadi tidak ada data yang dobel saat sinkron.",
-      },
-    ],
-    visual: "offline",
-  },
-  {
-    id: "absensi",
-    label: "Absensi karyawan",
-    title: "Absen dari HP, rekapnya jadi sendiri",
-    paragraph:
-      "Karyawan tinggal buka aplikasi dan tekan absen masuk. Lokasinya terekam saat itu juga, dan rekap bulanan tidak perlu diketik ulang.",
-    points: [
-      {
-        title: "Tanpa mesin absen",
-        description:
-          "Cukup pakai HP karyawan. Bisa dikunci ke radius outlet, atau lewat scan QR.",
-      },
-      {
-        title: "Lembur terhitung",
-        description:
-          "Keterlambatan dan jam lembur dihitung dari jadwal shift yang Anda tentukan.",
-      },
-      {
-        title: "Langsung ke gaji",
-        description:
-          "Hasil rekapnya langsung dipakai menghitung gaji, lengkap dengan slip gaji digital.",
-      },
-    ],
-    visual: "absensi",
-    guide: { label: "Baca panduan absensi", path: "/panduan/absensi" },
-  },
-  {
-    id: "cabang",
-    label: "Multi cabang",
-    title: "Satu gudang pusat, semua cabang terlihat",
-    paragraph:
-      "Kirim barang dari gudang ke outlet, atau dari outlet ke outlet. Setiap perpindahan tercatat: siapa yang mengirim, siapa yang menerima.",
-    points: [
-      {
-        title: "Stok terpisah per lokasi",
-        description:
-          "Gudang dan toko punya angka stok sendiri-sendiri, dengan batas minimum masing-masing.",
-      },
-      {
-        title: "Serah terima tercatat",
-        description:
-          "Barang dihitung saat dikirim dan saat diterima. Kalau ada selisih, langsung kelihatan.",
-      },
-      {
-        title: "Laporan gabungan",
-        description:
-          "Omzet dan laba semua cabang dalam satu tampilan, atau dipisah per outlet.",
-      },
-    ],
-    visual: "cabang",
-  },
-] as const;
-
-export const AUDIENCES = [
-  {
-    icon: "Store",
-    title: "Toko retail & grosir",
-    description:
-      "Ribuan jenis barang, barcode, harga grosir bertingkat, dan stok yang tetap cocok walau toko sedang ramai.",
-  },
-  {
-    icon: "CookingPot",
-    title: "Kafe & restoran",
-    description:
-      "Pesanan per meja, dapur langsung dapat pesanannya, dan bahan baku berkurang mengikuti resep.",
-  },
-  {
-    icon: "Pill",
-    title: "Apotek & toko obat",
-    description:
-      "Nomor batch, tanggal kedaluwarsa, dan pengingat sebelum obat lewat tanggalnya.",
-  },
-  {
-    icon: "Scissors",
-    title: "Usaha jasa",
-    description:
-      "Salon, bengkel, laundry. Daftar layanan, tarif per teknisi, dan jadwal karyawan jadi satu.",
-  },
-] as const;
-
-export const STEPS = [
-  {
-    title: "Buat akun",
-    description:
-      "Isi nama usaha dan email. Tanpa kartu kredit, tanpa pasang aplikasi apa pun.",
-  },
-  {
-    title: "Masukkan barang dan karyawan",
-    description:
-      "Tarik daftar barang dari Excel, atau mulai dari beberapa barang dulu. Akun kasir ditambah seperlunya.",
-  },
-  {
-    title: "Mulai berjualan",
-    description:
-      "Transaksi pertama sudah masuk laporan hari itu juga. Sisanya jalan sendiri.",
-  },
-] as const;
-
+/** Paket harga, sama dengan canvas yang disetujui 14 Des 2026. */
 export const PLANS = [
   {
     name: "Super Basic",
     description: "Untuk satu outlet yang baru mulai merapikan catatan.",
-    price: { type: "free" as const, label: "Gratis", note: "Selamanya" },
-    features: [
+    strike: "",
+    price: "Gratis",
+    unit: "",
+    note: "Selamanya",
+    cta: "Mulai gratis",
+    highlighted: false,
+    items: [
       "1 outlet, 1 terminal kasir",
-      "Maksimal 1.000 transaksi per bulan",
+      "Maks. 1.000 transaksi per bulan",
       "Laporan penjualan harian",
       "Aplikasi kasir Android",
       "Menu online toko sendiri",
       "Terima pembayaran QRIS",
     ],
-    cta: "Mulai gratis",
   },
   {
     name: "Basic",
-    description:
-      "Untuk outlet yang ramai, dengan dapur, pesanan online, dan ojek online.",
-    price: {
-      type: "paid" as const,
-      amount: "85.000",
-      unit: "/bulan",
-      strikethrough: "149.000",
-      note: "Gratis 30 hari, tanpa kartu kredit",
-    },
+    description: "Untuk outlet ramai, dengan dapur, pesanan online, dan ojol.",
+    strike: "Rp149.000",
+    price: "Rp85.000",
+    unit: "/bulan",
+    note: "Gratis 30 hari",
+    cta: "Coba Basic 30 hari",
     highlighted: true,
-    label: "Paling banyak dipakai",
-    badge: "Siap jualan",
-    features: [
+    items: [
       "1 outlet, 2 terminal kasir",
       "Transaksi tanpa batas",
-      "Laporan penjualan harian",
       "Diskon dan promo",
       "Inventori dan stok",
       "Printer dapur dan nomor antrian",
       "Harga GoFood dan metode bayar sendiri",
       "QR meja, pelanggan bayar dari HP",
     ],
-    cta: "Coba Basic 30 hari",
   },
   {
     name: "Pro",
-    description:
-      "Untuk usaha dengan beberapa outlet yang butuh laporan lebih dalam.",
-    price: {
-      type: "paid" as const,
-      amount: "149.000",
-      unit: "/bulan",
-      note: "Gratis 30 hari, tanpa kartu kredit",
-    },
-    features: [
-      "Sampai 3 outlet, 2 terminal kasir per outlet",
+    description: "Untuk beberapa outlet yang butuh laporan lebih dalam.",
+    strike: "",
+    price: "Rp149.000",
+    unit: "/bulan",
+    note: "Gratis 30 hari",
+    cta: "Coba Pro 30 hari",
+    highlighted: false,
+    items: [
+      "Sampai 3 outlet, 2 kasir per outlet",
       "Semua fitur Basic",
-      "Laporan lengkap: per produk, kategori, dan diskon",
+      "Laporan per produk, kategori, diskon",
       "Manajemen karyawan",
       "CRM dan data pelanggan",
       "Kartu stempel digital",
-      "Struk dan kabar pesanan via WhatsApp",
+      "WhatsApp toko",
       "Transfer stok antar outlet",
     ],
-    cta: "Coba Pro 30 hari",
   },
   {
     name: "Enterprise",
-    description:
-      "Untuk usaha bercabang yang butuh semua modul dalam satu sistem.",
-    price: {
-      type: "custom" as const,
-      label: "Custom",
-      note: "Disesuaikan jumlah outlet",
-    },
-    features: [
-      "Semua fitur, outlet tanpa batas",
-      "Gudang pusat dan pengiriman ke outlet",
-      "Pengadaan dan pembelian ke supplier",
-      "Layar dapur (KDS) dan stok bahan baku",
-      "Kasir minta bahan ke dapur atau gudang",
-      "Kolaborasi brand dengan mitra",
-      "Keuangan dan pembukuan",
-      "Didampingi sampai bisa jalan sendiri",
-    ],
+    description: "Untuk usaha bercabang yang butuh semua modul.",
+    strike: "",
+    price: "Custom",
+    unit: "",
+    note: "Disesuaikan jumlah outlet",
     cta: "Bicara dengan kami",
+    highlighted: false,
+    items: [
+      "Semua fitur, outlet tanpa batas",
+      "Gudang pusat ke outlet",
+      "Pengadaan ke supplier",
+      "Layar dapur (KDS) dan bahan baku",
+      "Kasir minta bahan",
+      "Kolaborasi brand",
+      "Keuangan dan pembukuan",
+      "Didampingi sampai jalan sendiri",
+    ],
   },
 ] as const;
 
 export const FAQ = [
   {
     q: "Apakah paket Super Basic benar-benar gratis?",
-    a: "Ya. Paket Super Basic tidak ada batas waktunya dan tidak meminta kartu kredit. Yang dibatasi cuma kapasitasnya: satu outlet, satu terminal kasir, maksimal 1.000 transaksi per bulan, dan laporan harian. Menu online dan pembayaran QRIS sudah termasuk. Selama itu masih cukup, Anda tidak perlu bayar apa pun.",
+    a: "Ya. Tidak ada batas waktu dan tidak meminta kartu kredit. Yang dibatasi hanya kapasitasnya: satu outlet, satu terminal kasir, maksimal 1.000 transaksi per bulan, dan laporan harian. Menu online dan QRIS sudah termasuk.",
   },
   {
     q: "Apa bedanya Basic, Pro, dan Enterprise?",
-    a: "Basic untuk satu outlet dengan dua terminal kasir: transaksi tanpa batas, promo, inventori, printer dapur dengan nomor antrian, harga khusus GoFood dan kawan-kawan, serta QR meja yang dibayar pelanggan dari HP. Pro menambah sampai tiga outlet, laporan lengkap, manajemen karyawan, CRM, kartu stempel, WhatsApp toko, dan transfer stok antar outlet. Enterprise membuka semua modul, termasuk layar dapur (KDS), gudang pusat, pengadaan, stok bahan baku, keuangan, dan kolaborasi brand dengan mitra. Harga Enterprise menyesuaikan jumlah outlet dan fitur yang dipakai.",
+    a: "Basic untuk satu outlet dengan dua kasir dan fitur dapur, ojol, serta QR meja. Pro menambah sampai tiga outlet, laporan lengkap, karyawan, CRM, kartu stempel, WhatsApp, dan transfer stok. Enterprise membuka semua modul.",
   },
   {
     q: "Kasir tetap bisa dipakai saat internet mati?",
-    a: "Bisa. Kalau koneksi hilang, aplikasi kasir menyimpan transaksinya di perangkat, lalu mengirim ke server begitu internet kembali. Struk tetap bisa dicetak selama itu.",
+    a: "Bisa. Transaksi disimpan di perangkat lalu dikirim ke server begitu internet kembali. Struk tetap bisa dicetak.",
   },
   {
     q: "Bagaimana kalau saya sudah punya data di Excel?",
-    a: "Daftar barang, harga, dan stok awal bisa ditarik langsung dari file Excel atau CSV. Kalau susunannya berantakan, kirim saja filenya lewat WhatsApp, nanti tim kami yang rapikan.",
+    a: "Daftar barang, harga, dan stok awal bisa ditarik dari Excel atau CSV. Kalau berantakan, kirim lewat WhatsApp, tim kami yang rapikan.",
   },
   {
     q: "Perangkat apa saja yang didukung?",
-    a: "Dashboard-nya jalan di browser apa saja, entah dari komputer, tablet, atau HP. Aplikasi kasirnya ada untuk HP dan tablet Android, unduh gratis di Google Play. Versi iPhone masih kami kerjakan.",
-  },
-  {
-    q: "Bagaimana pelanggan bisa pesan dan bayar online?",
-    a: "Setiap toko dapat halaman menu sendiri yang bisa dibuka dari HP tanpa pasang aplikasi. Pelanggan memilih menu, lalu membayar dengan QRIS dari HP-nya. Pesanan langsung masuk ke kasir. Uangnya tercatat di saldo usaha Anda dan bisa dicairkan ke rekening, dengan rincian biaya yang terlihat jelas.",
+    a: "Dashboard jalan di browser apa saja. Aplikasi kasir ada untuk HP dan tablet Android, unduh di Google Play. Versi iPhone masih kami kerjakan.",
   },
   {
     q: "Apa itu Hifood dan Hifood Mitra?",
-    a: "Hifood adalah aplikasi untuk pembeli: cari kedai terdekat, pesan dari HP, lalu ambil tanpa antre. Hifood Mitra untuk penjual yang belum memakai kasir Hifloo: daftar dengan WhatsApp, atur menu, dan terima pesanan dari HP. Keduanya segera hadir di Google Play.",
+    a: "Hifood adalah aplikasi untuk pembeli: cari kedai terdekat, pesan dari HP, ambil tanpa antre. Hifood Mitra untuk penjual yang belum memakai kasir Hifloo. Keduanya segera hadir di Google Play.",
   },
   {
     q: "Bagaimana data saya disimpan?",
-    a: "Data disimpan di server cloud, dikirim lewat koneksi terenkripsi (HTTPS), dan dicadangkan otomatis tiap hari. Data tiap usaha terpisah satu sama lain. Kami tidak menjual atau membagikan data Anda ke pihak mana pun.",
+    a: "Di server cloud, lewat koneksi terenkripsi, dan dicadangkan otomatis tiap hari. Data tiap usaha terpisah dan tidak kami jual atau bagikan.",
   },
   {
-    q: "Kalau nanti saya berhenti berlangganan, data saya hilang?",
-    a: "Tidak hilang. Seluruh data transaksi dan barang bisa Anda unduh ke Excel kapan saja, termasuk sebelum berhenti. Akun yang berhenti berlangganan turun ke paket Super Basic yang gratis, bukan dihapus.",
+    q: "Kalau berhenti berlangganan, data saya hilang?",
+    a: "Tidak. Data bisa diunduh ke Excel kapan saja. Akun turun ke paket Super Basic yang gratis, bukan dihapus.",
   },
 ] as const;

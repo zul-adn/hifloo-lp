@@ -16,15 +16,6 @@ const LINKS = [
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   // Kunci scroll halaman selama menu mobile terbuka.
   useEffect(() => {
     if (!menuOpen) return;
@@ -39,39 +30,29 @@ export default function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        isScrolled || menuOpen ? "border-b border-line bg-paper/85 backdrop-blur-md" : "border-b border-transparent"
-      }`}
-    >
-      <div className="shell flex h-16 items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 border-b border-line bg-white">
+      <div className="shell flex h-16 items-center justify-between gap-10 md:h-[72px] md:justify-start">
         <a href="#atas" aria-label="hifloo — beranda" className="flex">
-          <Logo className="h-7 w-auto" title="" />
+          <Logo className="h-[26px] w-auto md:h-[30px]" title="" />
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Navigasi utama" className="hidden flex-1 items-center gap-7 md:flex">
           {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-ink-2 transition-colors hover:text-ink"
-            >
+            <a key={link.href} href={link.href} className="text-sm text-ink-3 transition-colors hover:text-ink">
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 md:flex">
-          <a href={SITE.appUrl} className="text-sm text-ink-2 transition-colors hover:text-ink">
-            Masuk
-          </a>
-          <DaftarButton
-            source="header"
-            className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-2"
-          >
-            Mulai gratis
-          </DaftarButton>
-        </div>
+        <a href={SITE.appUrl} className="hidden text-sm font-medium text-ink hover:text-accent-2 md:inline">
+          Masuk
+        </a>
+        <DaftarButton
+          source="header"
+          className="hidden h-11 items-center rounded-xl bg-accent px-[18px] text-sm font-semibold text-white transition-colors hover:bg-accent-2 md:inline-flex"
+        >
+          Mulai gratis
+        </DaftarButton>
 
         <button
           type="button"
@@ -79,14 +60,14 @@ export default function SiteHeader() {
           aria-expanded={menuOpen}
           aria-controls="menu-mobile"
           aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
-          className="-mr-2 rounded-lg p-2 text-ink md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-ink md:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
       </div>
 
       {menuOpen && (
-        <div id="menu-mobile" className="border-t border-line bg-paper md:hidden">
+        <div id="menu-mobile" className="border-t border-line bg-white md:hidden">
           <nav aria-label="Navigasi utama" className="shell flex flex-col py-2">
             {LINKS.map((link) => (
               <a
